@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đăng ký buổi Coach 1-1 cùng Tuệ Tâm — hành trình cải vận tài chính, học thật, sống thật, tự do thật.">
+  <meta property="og:title" content="Coach 1–1 · Cải Vận Tài Chính · Tuệ Tâm">
+  <meta property="og:description" content="Buổi đồng hành cá nhân hoá để bạn bước ra khỏi vòng lặp tài chính cũ và bắt đầu xây dựng tự do thật sự.">
+  <meta property="og:image" content="https://tuetam-freedombuilder.github.io/coach-11/og-cover.png">
+  <title>Coach 1–1 · Cải Vận Tài Chính · Tuệ Tâm</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pine:    #1B4332;
+      --sage:    #52796F;
+      --sage-lt: #84A98C;
+      --gold:    #A8956A;
+      --gold-lt: #D4C5A9;
+      --cream:   #F8F4EF;
+      --cream-dk:#EDE8E0;
+      --ink:     #1A1A18;
+      --ink-mid: #3D3D38;
+      --ink-mute:#7A7A72;
+      --white:   #FFFFFF;
+      --radius:  10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(248,244,239,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(168,149,106,0.2);
+      padding: 0 2rem;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      font-size: 14px; font-weight: 600; letter-spacing: 0.05em;
+      color: var(--pine); text-decoration: none;
+    }
+    .nav-brand span { color: var(--gold); }
+    .nav-cta {
+      font-size: 13px; font-weight: 500; padding: 7px 18px;
+      background: var(--pine); color: var(--cream);
+      border-radius: 20px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #0F2D21; }
+
+    /* ── HERO ───────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: flex; align-items: center;
+      padding: 80px 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(82,121,111,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(168,149,106,0.10) 0%, transparent 60%);
+    }
+    .hero-inner {
+      max-width: 760px; margin: 0 auto;
+      position: relative; z-index: 1;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(168,149,106,0.4);
+      padding: 5px 16px; border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 500; line-height: 1.22;
+      color: var(--pine);
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--sage);
+    }
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 17px);
+      color: var(--ink-mid); max-width: 560px;
+      margin: 0 auto 2rem;
+    }
+    .hero-actions {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block; padding: 13px 32px;
+      background: var(--pine); color: var(--cream);
+      font-size: 15px; font-weight: 500;
+      border-radius: 8px; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #0F2D21; transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-block; padding: 13px 28px;
+      border: 1px solid rgba(82,121,111,0.5); color: var(--sage);
+      font-size: 15px; font-weight: 500;
+      border-radius: 8px; text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--sage); color: var(--pine); }
+    .hero-note {
+      margin-top: 1.5rem;
+      font-size: 13px; color: var(--ink-mute);
+    }
+    .hero-stats {
+      display: flex; gap: 0; justify-content: center;
+      border: 1px solid rgba(168,149,106,0.25);
+      border-radius: 12px; overflow: hidden;
+      margin-top: 3rem; background: white;
+    }
+    .stat-item {
+      flex: 1; padding: 16px 8px; text-align: center;
+      border-right: 1px solid rgba(168,149,106,0.2);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-n { font-size: 20px; font-weight: 600; color: var(--pine); }
+    .stat-l { font-size: 11px; color: var(--ink-mute); margin-top: 2px; }
+
+    /* ── SCROLL INDICATOR ───────────────────── */
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      font-size: 11px; letter-spacing: 0.08em; color: var(--ink-mute);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      animation: bob 2s ease-in-out infinite;
+    }
+    .scroll-hint::after {
+      content: '';
+      width: 1px; height: 32px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ── SECTION BASE ───────────────────────── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 500; color: var(--pine);
+      line-height: 1.3; margin-bottom: 1rem;
+    }
+    .section-body {
+      font-size: 15px; color: var(--ink-mid);
+      max-width: 580px; margin-bottom: 2.5rem;
+    }
+
+    /* ── WHY ────────────────────────────────── */
+    .why { background: white; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px; background: rgba(168,149,106,0.15);
+      border: 1px solid rgba(168,149,106,0.15);
+      border-radius: 12px; overflow: hidden;
+      margin-top: 2.5rem;
+    }
+    .why-card {
+      background: white; padding: 2rem 1.5rem;
+    }
+    .why-icon {
+      width: 40px; height: 40px;
+      background: rgba(27,67,50,0.08);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .why-icon svg { width: 20px; height: 20px; stroke: var(--pine); fill: none; stroke-width: 1.6; }
+    .why-card h3 { font-size: 15px; font-weight: 600; color: var(--pine); margin-bottom: 6px; }
+    .why-card p { font-size: 13px; color: var(--ink-mute); line-height: 1.6; }
+
+    /* ── PROCESS ────────────────────────────── */
+    .process { background: var(--cream); }
+    .process-steps {
+      display: flex; flex-direction: column; gap: 0;
+      border: 1px solid rgba(168,149,106,0.2);
+      border-radius: 12px; overflow: hidden;
+      margin-top: 2.5rem; background: white;
+    }
+    .step {
+      display: flex; gap: 1.5rem; padding: 1.5rem 2rem;
+      border-bottom: 1px solid rgba(168,149,106,0.1);
+      align-items: flex-start;
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      background: var(--pine); color: var(--cream);
+      border-radius: 50%; display: flex;
+      align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600;
+      margin-top: 2px;
+    }
+    .step-content h3 { font-size: 15px; font-weight: 600; color: var(--pine); margin-bottom: 4px; }
+    .step-content p { font-size: 13px; color: var(--ink-mute); line-height: 1.6; }
+
+    /* ── TESTIMONIALS ───────────────────────── */
+    .testimonials { background: var(--pine); }
+    .testimonials .section-label { color: var(--gold-lt); }
+    .testimonials .section-title { color: var(--cream); }
+    .testimonials .section-body { color: rgba(248,244,239,0.7); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin-top: 2rem;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 1.5rem;
+    }
+    .testi-stars { color: var(--gold); font-size: 14px; margin-bottom: 10px; }
+    .testi-quote { font-size: 14px; color: rgba(248,244,239,0.85); line-height: 1.7; font-style: italic; margin-bottom: 14px; }
+    .testi-author { font-size: 12px; font-weight: 500; color: var(--gold-lt); }
+
+    /* ── OFFER ──────────────────────────────── */
+    .offer { background: white; }
+    .offer-box {
+      background: var(--cream); border: 1px solid rgba(168,149,106,0.25);
+      border-radius: 16px; padding: 2.5rem;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 2rem; align-items: center;
+    }
+    .offer-list { list-style: none; margin-top: 1rem; }
+    .offer-list li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 14px; color: var(--ink-mid); padding: 6px 0;
+      border-bottom: 1px solid rgba(168,149,106,0.12);
+    }
+    .offer-list li:last-child { border-bottom: none; }
+    .offer-list li::before { content: '✓'; color: var(--sage); font-weight: 600; flex-shrink: 0; }
+    .offer-price-box {
+      text-align: center; flex-shrink: 0;
+      background: white; border: 1px solid rgba(168,149,106,0.3);
+      border-radius: 12px; padding: 1.5rem 2rem;
+    }
+    .offer-price-note { font-size: 11px; color: var(--ink-mute); margin-bottom: 4px; }
+    .offer-price { font-size: 28px; font-weight: 600; color: var(--pine); }
+    .offer-price sub { font-size: 13px; font-weight: 400; }
+    .offer-price-detail { font-size: 11px; color: var(--ink-mute); margin-top: 4px; }
+
+    /* ── FORM SECTION ───────────────────────── */
+    .form-section { background: var(--cream-dk); }
+    .form-wrap {
+      max-width: 640px; margin: 0 auto;
+    }
+    .form-header { text-align: center; margin-bottom: 2rem; }
+    .form-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--pine); font-weight: 500; margin-bottom: 8px;
+    }
+    .form-header p { font-size: 14px; color: var(--ink-mute); }
+
+    /* Form Elements */
+    .card {
+      background: white; border: 1px solid rgba(168,149,106,0.2);
+      border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;
+    }
+    .card-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .field { margin-bottom: 1rem; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block; font-size: 13px; font-weight: 500;
+      color: var(--ink-mid); margin-bottom: 5px;
+    }
+    .field label .req { color: var(--gold); margin-left: 2px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 14px;
+      border: 1px solid rgba(168,149,106,0.3);
+      border-radius: var(--radius); font-size: 14px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--cream); color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(82,121,111,0.12);
+    }
+    .field textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .pill {
+      cursor: pointer; padding: 6px 14px;
+      border-radius: 20px; border: 1px solid rgba(82,121,111,0.35);
+      font-size: 13px; color: var(--ink-mid);
+      background: var(--cream); transition: all 0.15s;
+      user-select: none;
+    }
+    .pill:hover { border-color: var(--sage); color: var(--pine); }
+    .pill.selected { background: var(--pine); color: var(--cream); border-color: var(--pine); }
+
+    .slot-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-top: 8px;
+    }
+    .slot {
+      cursor: pointer; padding: 10px 6px;
+      border-radius: 8px; border: 1px solid rgba(168,149,106,0.25);
+      font-size: 12px; text-align: center; color: var(--ink-mid);
+      background: var(--cream); transition: all 0.15s;
+      line-height: 1.4;
+    }
+    .slot b { display: block; font-size: 11px; color: var(--pine); }
+    .slot:hover { border-color: var(--sage); }
+    .slot.selected { background: var(--sage); color: white; border-color: var(--sage); }
+    .slot.selected b { color: white; }
+    .slot.unavailable { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+
+    .note-box {
+      background: rgba(27,67,50,0.05); border: 1px solid rgba(27,67,50,0.12);
+      border-radius: 8px; padding: 10px 14px;
+      font-size: 12px; color: var(--sage);
+      display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;
+    }
+    .char-count { font-size: 11px; color: var(--ink-mute); text-align: right; margin-top: 3px; }
+
+    .progress-bar { height: 3px; background: rgba(168,149,106,0.2); border-radius: 2px; margin-bottom: 1.5rem; }
+    .progress-fill { height: 100%; background: var(--pine); border-radius: 2px; transition: width 0.35s; width: 0%; }
+
+    .submit-btn {
+      width: 100%; padding: 15px;
+      background: var(--pine); color: var(--cream);
+      border: none; border-radius: 8px;
+      font-size: 16px; font-weight: 500;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      cursor: pointer; margin-top: 1rem;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .submit-btn:hover { background: #0F2D21; transform: translateY(-1px); }
+    .submit-btn:active { transform: scale(0.99); }
+    .form-privacy { text-align: center; font-size: 12px; color: var(--ink-mute); margin-top: 10px; }
+
+    /* Success */
+    .success-screen { display: none; text-align: center; padding: 3rem 1rem; }
+    .success-icon {
+      width: 64px; height: 64px; background: var(--pine);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 1.25rem;
+    }
+    .success-icon svg { width: 28px; height: 28px; stroke: var(--cream); fill: none; stroke-width: 2.5; }
+    .success-screen h3 { font-size: 22px; font-weight: 500; color: var(--pine); margin-bottom: 8px; }
+    .success-screen p { font-size: 14px; color: var(--ink-mute); margin-bottom: 1.5rem; }
+    .success-info {
+      background: white; border-radius: 10px; padding: 14px 20px;
+      font-size: 13px; color: var(--ink-mid); display: inline-block;
+      border: 1px solid rgba(168,149,106,0.2);
+    }
+    .success-info div { padding: 4px 0; display: flex; align-items: center; gap: 8px; }
+    .success-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); flex-shrink: 0; }
+
+    /* ── FOOTER ─────────────────────────────── */
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.5);
+      padding: 2.5rem 2rem; text-align: center;
+      font-size: 13px;
+    }
+    footer strong { color: var(--gold-lt); }
+    footer a { color: var(--sage-lt); text-decoration: none; }
+
+    /* ── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 600px) {
+      .two-col { grid-template-columns: 1fr; }
+      .slot-grid { grid-template-columns: repeat(2, 1fr); }
+      .offer-box { grid-template-columns: 1fr; }
+      .offer-price-box { text-align: left; }
+      .hero-stats { flex-wrap: wrap; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(168,149,106,0.2); }
+      .stat-item:last-child { border-bottom: none; }
+      nav { padding: 0 1rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .step { padding: 1.25rem 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* Fade-in on scroll */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#hero">Tuệ Tâm <span>· Cải Vận Tài Chính</span></a>
+  <a class="nav-cta" href="#dang-ky">Đăng ký ngay</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Coach 1–1 · Cải Vận Tài Chính</div>
+    <h1>Một buổi nói thật<br>có thể thay đổi<br><em>cả một năm tài chính</em></h1>
+    <p class="hero-sub">
+      Không phải khóa học đại trà. Không phải lời khuyên chung chung.
+      Mình ngồi cùng bạn, nhìn vào đúng vấn đề của bạn, và tìm con đường phù hợp với <em>cuộc đời của bạn</em>.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#dang-ky">Đăng ký buổi coach</a>
+      <a class="btn-ghost" href="#buoi-coach-la-gi">Tìm hiểu thêm</a>
+    </div>
+    <p class="hero-note">✦ Phản hồi xác nhận lịch trong 24h · Miễn phí khám phá ban đầu</p>
+
+    <div class="hero-stats fade-in">
+      <div class="stat-item">
+        <div class="stat-n">200+</div>
+        <div class="stat-l">phụ nữ đã đồng hành</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">3+</div>
+        <div class="stat-l">năm kinh nghiệm trading</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">90%</div>
+        <div class="stat-l">khách hàng quay lại</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">24h</div>
+        <div class="stat-l">xác nhận lịch</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">cuộn xuống</div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="buoi-coach-la-gi">
+  <div class="section-inner">
+    <p class="section-label fade-in">Tại sao coach 1–1</p>
+    <h2 class="section-title fade-in">Khác với mọi khóa học<br>bạn đã từng tham gia</h2>
+    <p class="section-body fade-in">
+      Trong buổi coach, mình không dạy lý thuyết — mình cùng bạn xem xét thực tế tài chính của bạn,
+      tìm ra điểm nghẽn thật sự và xây một kế hoạch hành động cụ thể.
+    </p>
+
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </div>
+        <h3>Cá nhân hoá 100%</h3>
+        <p>Không có giáo án soạn sẵn. Buổi coach xoay quanh đúng tình huống, mục tiêu và tính cách tài chính của bạn.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+        </div>
+        <h3>Kế hoạch có thể thực hiện ngay</h3>
+        <p>Kết thúc buổi coach, bạn có ít nhất 3 bước cụ thể có thể bắt đầu trong tuần này — không phải lý thuyết mơ hồ.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2v-1"/><path d="M15 4H3a2 2 0 00-2 2v6a2 2 0 002 2h2v4l4-4h4a2 2 0 002-2V6a2 2 0 00-2-2z"/></svg>
+        </div>
+        <h3>An toàn để nói thật</h3>
+        <p>Nhiều người không dám chia sẻ tình trạng tài chính thật với ai. Đây là không gian bảo mật, không phán xét.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Từ người đã đi qua</h3>
+        <p>Mình không phải chuyên gia sách vở — mình là người đã tự học trading, tự xây dòng tiền và đang sống cuộc đời tự do đó.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="quy-trinh">
+  <div class="section-inner">
+    <p class="section-label fade-in">Quy trình</p>
+    <h2 class="section-title fade-in">Một buổi coach diễn ra như thế nào?</h2>
+    <p class="section-body fade-in">Từ lúc bạn đăng ký đến khi kết thúc buổi đồng hành, đây là hành trình bạn sẽ đi qua.</p>
+
+    <div class="process-steps fade-in">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Đăng ký & chia sẻ thông tin ban đầu</h3>
+          <p>Điền form bên dưới để mình hiểu bức tranh tổng quan về bạn — mục tiêu, tình trạng hiện tại, và điều bạn mong muốn thay đổi.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Mình xem xét & xác nhận lịch (trong 24h)</h3>
+          <p>Mình đọc kỹ thông tin bạn chia sẻ và liên hệ qua Zalo để xác nhận thời gian phù hợp, đồng thời gửi bảng chuẩn bị trước buổi coach.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Buổi coach 60 phút — nói thật, nghe thật</h3>
+          <p>Gặp nhau qua Zoom hoặc trực tiếp tại Hà Nội. Mình đặt câu hỏi, bạn chia sẻ, cùng phân tích và xây kế hoạch ngay trong buổi đó.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Nhận bản tóm tắt & bộ công cụ sau buổi</h3>
+          <p>Trong 48h, mình gửi bạn bản tóm tắt toàn bộ nội dung đã nói, 3–5 bước hành động cụ thể và các tài nguyên hỗ trợ phù hợp.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <p class="section-label fade-in">Chia sẻ từ cộng đồng</p>
+    <h2 class="section-title fade-in">Những người đã thay đổi</h2>
+    <div class="testi-grid">
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Trước khi gặp Tuệ Tâm, mình cứ nghĩ mình không phải người của tài chính. Sau một buổi, mình nhận ra vấn đề nằm ở thói quen, không phải năng lực. Mình bắt đầu tiết kiệm được ngay tháng đó."</p>
+        <div class="testi-author">Chị Minh Anh, 34 tuổi · Hà Nội</div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Mình không ngờ 60 phút lại có thể thay đổi nhiều đến vậy. Tuệ Tâm hỏi đúng điểm, không phán xét, và giúp mình thấy rõ mình đang ở đâu và cần đi đâu."</p>
+        <div class="testi-author">Chị Thanh Hà, 29 tuổi · TP.HCM</div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Mình đã tham gia nhiều khóa học tài chính nhưng chưa bao giờ cảm thấy 'được thấu hiểu' như trong buổi coach này. Rất thật, rất thiết thực."</p>
+        <div class="testi-author">Chị Lan Phương, 38 tuổi · Đà Nẵng</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="goi-coach">
+  <div class="section-inner">
+    <p class="section-label fade-in">Gói dịch vụ</p>
+    <h2 class="section-title fade-in">Những gì bạn nhận được</h2>
+
+    <div class="offer-box fade-in">
+      <div>
+        <p style="font-size:14px;color:var(--ink-mute);margin-bottom:4px;">Buổi Coach 1–1 · Trọn gói</p>
+        <h3 style="font-size:18px;font-weight:600;color:var(--pine);margin-bottom:1rem;">Cải Vận Tài Chính Session</h3>
+        <ul class="offer-list">
+          <li>60 phút đồng hành 1–1 qua Zoom hoặc gặp trực tiếp</li>
+          <li>Phân tích tình trạng tài chính hiện tại theo 5 trụ cột</li>
+          <li>Kế hoạch hành động 3–5 bước cụ thể sau buổi coach</li>
+          <li>Bản tóm tắt buổi coach gửi trong 48h</li>
+          <li>Bộ tài nguyên tài chính phù hợp với mục tiêu của bạn</li>
+          <li>30 ngày hỗ trợ qua Zalo sau buổi coach</li>
+        </ul>
+      </div>
+      <div class="offer-price-box">
+        <div class="offer-price-note">Học bổng giới hạn</div>
+        <div class="offer-price">Miễn phí<sub>*</sub></div>
+        <div class="offer-price-detail">*Buổi khám phá đầu tiên</div>
+        <a class="btn-primary" href="#dang-ky" style="margin-top:1rem;display:block;font-size:14px;padding:10px 20px;">Đăng ký ngay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="dang-ky">
+  <div class="section-inner">
+    <div class="form-wrap">
+      <div class="form-header fade-in">
+        <div class="eyebrow" style="margin-bottom:1rem;">Đăng ký · Cải Vận Tài Chính</div>
+        <h2>Bắt đầu hành trình của bạn</h2>
+        <p>Điền thông tin để mình sắp xếp buổi đồng hành phù hợp nhất với bạn</p>
+      </div>
+
+      <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+
+      <div id="main-form">
+
+        <div class="card fade-in">
+          <div class="card-label">Thông tin cơ bản</div>
+          <div class="two-col">
+            <div class="field">
+              <label>Họ và tên <span class="req">*</span></label>
+              <input type="text" id="name" placeholder="Nguyễn Thị An" oninput="updateProgress()">
+            </div>
+            <div class="field">
+              <label>Số điện thoại <span class="req">*</span></label>
+              <input type="tel" id="phone" placeholder="090x xxx xxx" oninput="updateProgress()">
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label>Email</label>
+              <input type="email" id="email" placeholder="email@gmail.com">
+            </div>
+            <div class="field">
+              <label>Độ tuổi</label>
+              <select id="age" onchange="updateProgress()">
+                <option value="">Chọn nhóm tuổi</option>
+                <option>25 – 30 tuổi</option>
+                <option>31 – 35 tuổi</option>
+                <option>36 – 40 tuổi</option>
+                <option>41 – 45 tuổi</option>
+                <option>Trên 45 tuổi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-label">Mục tiêu buổi coach</div>
+          <div class="field">
+            <label>Bạn muốn tập trung vào điều gì? <span class="req">*</span></label>
+            <div class="pill-group" id="goals">
+              <div class="pill" onclick="togglePill(this)">Kiểm soát chi tiêu</div>
+              <div class="pill" onclick="togglePill(this)">Xây dựng dòng tiền</div>
+              <div class="pill" onclick="togglePill(this)">Đầu tư Forex / vàng</div>
+              <div class="pill" onclick="togglePill(this)">Tư duy tài chính</div>
+              <div class="pill" onclick="togglePill(this)">Tích lũy tài sản</div>
+              <div class="pill" onclick="togglePill(this)">Thoát khỏi nợ nần</div>
+              <div class="pill" onclick="togglePill(this)">Kế hoạch nghỉ hưu sớm</div>
+              <div class="pill" onclick="togglePill(this)">Khác</div>
+            </div>
+          </div>
+          <div class="field" style="margin-top:1rem;">
+            <label>Tình trạng tài chính hiện tại</label>
+            <select id="status">
+              <option value="">Chọn mô tả gần nhất</option>
+              <option>Đang bị âm / nợ tiêu dùng</option>
+              <option>Thu chi cân bằng, chưa dư</option>
+              <option>Có tiết kiệm nhưng chưa đầu tư</option>
+              <option>Đang đầu tư, muốn tối ưu thêm</option>
+              <option>Có thu nhập thụ động, muốn mở rộng</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Kỳ vọng sau buổi coach</label>
+            <textarea id="expectation" placeholder="Ví dụ: Mình muốn có kế hoạch cụ thể để bắt đầu đầu tư trong 3 tháng tới..." oninput="countChars(this,'exp-count')"></textarea>
+            <div class="char-count" id="exp-count">0 / 500</div>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-label">Thời gian & hình thức</div>
+          <div class="field">
+            <label>Hình thức gặp <span class="req">*</span></label>
+            <div class="pill-group" id="format">
+              <div class="pill" onclick="toggleSingle(this,'format')">Zalo / Zoom (online)</div>
+              <div class="pill" onclick="toggleSingle(this,'format')">Gặp trực tiếp (Hà Nội)</div>
+              <div class="pill" onclick="toggleSingle(this,'format')">Linh hoạt cả hai</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Khung giờ phù hợp</label>
+            <div class="slot-grid" id="slots">
+              <div class="slot" onclick="toggleSlot(this)">T2–T4<b>8:00 – 10:00</b></div>
+              <div class="slot" onclick="toggleSlot(this)">T2–T4<b>14:00 – 16:00</b></div>
+              <div class="slot unavailable">T2–T4<b>19:00 – 21:00</b></div>
+              <div class="slot" onclick="toggleSlot(this)">T5–T7<b>8:00 – 10:00</b></div>
+              <div class="slot" onclick="toggleSlot(this)">T5–T7<b>14:00 – 16:00</b></div>
+              <div class="slot" onclick="toggleSlot(this)">T5–T7<b>19:00 – 21:00</b></div>
+              <div class="slot" onclick="toggleSlot(this)">Cuối tuần<b>9:00 – 11:00</b></div>
+              <div class="slot" onclick="toggleSlot(this)">Cuối tuần<b>14:00 – 16:00</b></div>
+              <div class="slot" onclick="toggleSlot(this)">Cuối tuần<b>19:00 – 21:00</b></div>
+            </div>
+            <div class="note-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              Khung giờ gạch ngang đã kín lịch. Bạn có thể chọn nhiều khung để mình linh hoạt sắp xếp.
+            </div>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-label">Thêm thông tin</div>
+          <div class="field">
+            <label>Bạn biết đến mình qua đâu?</label>
+            <div class="pill-group" id="source">
+              <div class="pill" onclick="toggleSingle(this,'source')">Facebook</div>
+              <div class="pill" onclick="toggleSingle(this,'source')">TikTok</div>
+              <div class="pill" onclick="toggleSingle(this,'source')">Bạn bè giới thiệu</div>
+              <div class="pill" onclick="toggleSingle(this,'source')">Group / Cộng đồng</div>
+              <div class="pill" onclick="toggleSingle(this,'source')">Khác</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Câu hỏi hoặc chia sẻ thêm</label>
+            <textarea id="extra" placeholder="Bạn có thể chia sẻ bất cứ điều gì mình cần biết thêm..." oninput="countChars(this,'extra-count')"></textarea>
+            <div class="char-count" id="extra-count">0 / 500</div>
+          </div>
+        </div>
+
+        <div class="note-box fade-in" style="margin-bottom:0.5rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" style="flex-shrink:0;margin-top:1px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Thông tin của bạn được bảo mật tuyệt đối và chỉ dùng để sắp xếp buổi coach.
+        </div>
+
+        <button class="submit-btn fade-in" onclick="submitForm()">
+          Gửi đăng ký →
+        </button>
+        <p class="form-privacy fade-in">Mình sẽ liên hệ xác nhận lịch qua Zalo trong vòng 24h làm việc</p>
+      </div>
+
+      <div class="success-screen" id="success">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3>Đã nhận thông tin!</h3>
+        <p>Cảm ơn bạn đã tin tưởng. Mình sẽ liên hệ xác nhận lịch<br>qua Zalo trong vòng 24 giờ làm việc.</p>
+        <div class="success-info">
+          <div><div class="success-dot"></div>Phản hồi trong 24h làm việc</div>
+          <div><div class="success-dot"></div>Xác nhận lịch qua Zalo / điện thoại</div>
+          <div><div class="success-dot"></div>Nhận bảng chuẩn bị trước buổi coach</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:6px;">
+    <strong>Tuệ Tâm</strong> · Học thật. Sống thật. Tự do thật.
+  </p>
+  <p>
+    <a href="https://freedombuilder.com.vn">freedombuilder.com.vn</a>
+    &nbsp;·&nbsp; Community <a href="#">Cải Vận Tài Chính</a>
+  </p>
+  <p style="margin-top:12px;font-size:11px;opacity:0.5;">© 2025 Tuệ Tâm · All rights reserved</p>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver(els => {
+    els.forEach(el => { if (el.isIntersecting) { el.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Form logic
+  function togglePill(el) {
+    el.classList.toggle('selected');
+    updateProgress();
+  }
+  function toggleSingle(el, groupId) {
+    document.getElementById(groupId).querySelectorAll('.pill').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+    updateProgress();
+  }
+  function toggleSlot(el) {
+    if (el.classList.contains('unavailable')) return;
+    el.classList.toggle('selected');
+  }
+  function countChars(el, countId) {
+    const max = 500;
+    if (el.value.length > max) el.value = el.value.slice(0, max);
+    document.getElementById(countId).textContent = Math.min(el.value.length, max) + ' / ' + max;
+  }
+  function updateProgress() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const age = document.getElementById('age').value;
+    const goals = document.querySelectorAll('#goals .pill.selected').length > 0;
+    const format = document.querySelectorAll('#format .pill.selected').length > 0;
+    let filled = [name, phone, age, goals, format].filter(Boolean).length;
+    document.getElementById('prog').style.width = Math.round((filled / 5) * 100) + '%';
+  }
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const goals = document.querySelectorAll('#goals .pill.selected').length;
+    const format = document.querySelectorAll('#format .pill.selected').length;
+    const missing = [];
+    if (!name) missing.push('họ tên');
+    if (!phone) missing.push('số điện thoại');
+    if (!goals) missing.push('mục tiêu');
+    if (!format) missing.push('hình thức');
+    if (missing.length) {
+      alert('Bạn chưa điền: ' + missing.join(', ') + '.\nVui lòng bổ sung trước khi gửi.');
+      return;
+    }
+    document.getElementById('main-form').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    document.getElementById('prog').style.width = '100%';
+    window.scrollTo({ top: document.getElementById('dang-ky').offsetTop - 60, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
